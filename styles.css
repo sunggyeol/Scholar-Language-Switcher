@@ -1,0 +1,154 @@
+/* ── Scholar Language Switcher ────────────────── */
+/* Matches Google Scholar's native header style   */
+
+#gs_lang_switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  z-index: 1001;
+  flex: 0 0 auto;
+}
+
+/* ── Trigger button ──────────────────────────── */
+/* Matches Scholar's #gs_hdr_act padding pattern  */
+
+#gs_lang_btn {
+  background: none;
+  border: none;
+  color: #5f6368;
+  font-size: 13px;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  padding: 0 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#gs_lang_btn:hover {
+  color: #202124;
+}
+
+#gs_lang_btn:active {
+  opacity: 0.7;
+}
+
+#gs_lang_btn:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* Small dropdown caret */
+#gs_lang_btn::after {
+  content: "";
+  display: inline-block;
+  margin-left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #5f6368;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  transition: transform 0.15s ease;
+}
+
+#gs_lang_btn:hover::after {
+  border-top-color: #202124;
+}
+
+#gs_lang_btn[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown menu ───────────────────────────── */
+
+#gs_lang_menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  opacity: 0;
+  transform: scaleY(0.95) translateY(-4px);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  visibility: hidden;
+  min-width: 160px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3),
+              0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  padding: 8px 0;
+  margin-top: 0;
+}
+
+#gs_lang_menu.gs_lang_open {
+  opacity: 1;
+  transform: scaleY(1) translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* ── Menu items ──────────────────────────────── */
+
+.gs_lang_item {
+  padding: 8px 24px 8px 16px;
+  font-size: 14px;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  color: #3c4043;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gs_lang_item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(0,0,0,0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gs_lang_item:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+.gs_lang_item:hover {
+  background: #f1f3f4;
+}
+
+.gs_lang_item.gs_lang_active {
+  color: #1a73e8;
+  background: #e8f0fe;
+  font-weight: 500;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+
+#gs_lang_menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+#gs_lang_menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#gs_lang_menu::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 4px;
+}
+
+#gs_lang_menu::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
